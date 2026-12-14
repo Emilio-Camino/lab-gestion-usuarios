@@ -1,0 +1,217 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
+
+:root {
+  --vc-bg: #f5f7fa;
+  --vc-surface: #ffffff;
+  --vc-border: #e2e8f0;
+  --vc-border-input: #cbd5e1;
+  --vc-text-primary: #0f172a;
+  --vc-text-body: #1e293b;
+  --vc-text-secondary: #64748b;
+  --vc-row-hover: #f8fafc;
+  --vc-row-divider: #f1f5f9;
+  --vc-primary: #1a66e6;
+  --vc-primary-hover: #1557c0;
+  --vc-edit: #1e3a8a;
+  --vc-edit-hover: #172554;
+  --vc-danger: #ef4444;
+  --vc-danger-hover: #dc2626;
+}
+
+body {
+  background-color: var(--vc-bg);
+  color: var(--vc-text-primary);
+  font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  text-align: center;
+  font-weight: 700;
+  color: var(--vc-text-primary);
+  margin-bottom: 1.75rem;
+  font-size: 1.85rem;
+}
+
+.contenedor-principal {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.contenedor-boton {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
+.contenedor-tabla,
+.contenedor-formulario {
+  background-color: var(--vc-surface);
+  border: 1px solid var(--vc-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+.contenedor-tabla {
+  padding: 1.25rem;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.contenedor-tabla table,
+.tabla-usuarios {
+  width: 100%;
+  margin: 0 auto;
+  border-collapse: collapse;
+}
+
+.contenedor-tabla table thead th,
+.tabla-usuarios thead th {
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--vc-text-secondary);
+  border-bottom: 1px solid var(--vc-border);
+  padding: 0.85rem 1rem;
+  text-align: left;
+}
+
+.contenedor-tabla table tbody td,
+.tabla-usuarios tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--vc-row-divider);
+  color: var(--vc-text-body);
+  vertical-align: middle;
+}
+
+.contenedor-tabla table tbody tr:last-child td,
+.tabla-usuarios tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.contenedor-tabla table tbody tr:hover,
+.tabla-usuarios tbody tr:hover {
+  background-color: var(--vc-row-hover);
+}
+
+.acciones {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn-nuevo,
+.btn-editar,
+.btn-eliminar,
+.btn-guardar,
+.btn-cancelar {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-nuevo,
+.btn-guardar {
+  background-color: var(--vc-primary);
+  color: #ffffff;
+}
+
+.btn-nuevo:hover,
+.btn-guardar:hover {
+  background-color: var(--vc-primary-hover);
+  color: #ffffff;
+}
+
+.btn-editar,
+.btn-eliminar {
+  padding: 0.375rem 0.8rem;
+  font-size: 0.8125rem;
+  color: #ffffff;
+}
+
+.btn-editar {
+  background-color: var(--vc-edit);
+}
+
+.btn-editar:hover {
+  background-color: var(--vc-edit-hover);
+  color: #ffffff;
+}
+
+.btn-eliminar {
+  background-color: var(--vc-danger);
+}
+
+.btn-eliminar:hover {
+  background-color: var(--vc-danger-hover);
+  color: #ffffff;
+}
+
+.btn-cancelar {
+  background-color: var(--vc-surface);
+  color: #334155;
+  border: 1px solid var(--vc-border-input);
+}
+
+.btn-cancelar:hover {
+  background-color: var(--vc-row-divider);
+  color: var(--vc-text-primary);
+}
+
+.contenedor-formulario {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+}
+
+.campo-formulario {
+  margin-bottom: 1.15rem;
+}
+
+.campo-formulario label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--vc-text-body);
+  margin-bottom: 0.4rem;
+}
+
+.campo-formulario input[type="text"] {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--vc-border-input);
+  border-radius: 8px;
+  font-size: 0.925rem;
+  color: var(--vc-text-primary);
+  background-color: var(--vc-surface);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.campo-formulario input[type="text"]:focus {
+  border-color: var(--vc-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(26, 102, 230, 0.15);
+}
+
+.campo-formulario input[readonly] {
+  background-color: var(--vc-row-divider);
+  color: var(--vc-text-secondary);
+  cursor: not-allowed;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--vc-border);
+}

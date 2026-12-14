@@ -1,0 +1,10 @@
+#Outputs from Maven and Elipse
+target/
+build/
+# Eclipse IDE project metadata
+.settings/
+.classpath
+.project
+# OS and temporary files
+.DS_Store
+Thumbs.db
