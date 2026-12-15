@@ -14,11 +14,6 @@
 	<div class="contenedor-formulario">
 		<form method="post" action="ActualizarPersona?&action=agregar">
 			<div class="campo-formulario">
-				<label for="id">Id:</label>
-				<input type="text" id="id" name="id">
-			</div>
-
-			<div class="campo-formulario">
 				<label for="cedula">Cédula:</label>
 				<input type="text" id="cedula" name="cedula">
 			</div>

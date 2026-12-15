@@ -52,7 +52,7 @@ public class ActualizarPersona extends HttpServlet {
 		String apellido = request.getParameter("apellido");
 		
 		//Crear objeto persona
-		Persona personaActualizar = new Persona(Integer.parseInt(id), cedula, nombre, apellido);
+		Persona personaActualizar = new Persona(cedula, nombre, apellido);
 		
 		//Hablo con el modelo para actualizar la persona o agregarla
 		if (request.getParameter("action").equals("editar")) {

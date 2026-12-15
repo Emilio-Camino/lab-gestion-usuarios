@@ -26,6 +26,13 @@ public class Persona implements Serializable {
 		this.apellido = apellido;
 	}
 	
+	//Se usa en create() persona ya que el id es autoincremental
+	public Persona(String cedula, String nombre, String apellido) {
+		this.cedula = cedula;
+		this.nombre = nombre;
+		this.apellido = apellido;
+	}
+	
 	public Integer getId() {
 		return id;
 	}
@@ -69,6 +76,7 @@ public class Persona implements Serializable {
 	
 	//Operaciones CRUD sobre persona
 	
+	//Obtener lista de personas
 	public static List<Persona> listar() {
 		List<Persona> personas = new ArrayList<>();
 		String sql = "SELECT id, cedula, nombre, apellido FROM personas";
@@ -85,15 +93,45 @@ public class Persona implements Serializable {
 		return personas;
 	}
 	
+	
+	//Obtener persona por id
 	public static Persona getById(Integer id) {
 		
-		for (Persona persona : listar()) {
-			if (persona.getId().equals(id)) {
-				return persona;
+		String sql = "SELECT id, cedula, nombre, apellido FROM personas WHERE id = ?";
+		
+		try (Connection con = Conexion.getInstancia().getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)){
+			
+			ps.setInt(1, id);
+			
+			try (ResultSet rs = ps.executeQuery()){
+				if (rs.next()) {
+					return new Persona(rs.getInt("id"), rs.getString("cedula"), rs.getString("nombre"), rs.getString("apellido"));
+				}	
 			}
+			
+		}catch (SQLException e) {
+			throw new RuntimeException("Error al obtener persona por id", e);
 		}
 		return null;
 	}
+	
+	//Creacion de Persona persona 
+	public static void create(Persona persona) {
+		listar().add(persona);
+		String sql = "INSERT INTO personas (cedula, nombre, apellido) VALUES (?, ?, ?)";
+		try (Connection con = Conexion.getInstancia().getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)){
+				ps.setString(1, persona.getCedula());
+				ps.setString(2, persona.getNombre());
+				ps.setString(3, persona.getApellido());
+				
+				ps.executeUpdate();
+	} catch (SQLException e) {
+			throw new RuntimeException("Error al crear persona", e);
+		}
+	}
+	
 	
 	public static void update(Persona persona) {
 		for (int i = 0; i < listar().size(); i++) {
@@ -105,10 +143,7 @@ public class Persona implements Serializable {
 		}
 	}
 	
-	public static void create(Persona persona) {
-		listar().add(persona);
-	}
-	
+
 	public static void delete(Integer id) {
 		for (int i = 0; i < listar().size(); i++) {
 			Persona actual = listar().get(i);

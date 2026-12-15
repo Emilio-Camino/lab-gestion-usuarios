@@ -5,8 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 /**
- * Singleton que centraliza los datos de conexion a MySQL
- * (los mismos definidos en docker-compose.yml).
+ * Singleton para mantener los datos de conexion a MySQL
+ *
  */
 public class Conexion {
 	private static final String URL = "jdbc:mysql://localhost:3306/gestion_usuarios"
