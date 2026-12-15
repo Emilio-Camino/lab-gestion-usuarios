@@ -46,18 +46,20 @@ public class ActualizarPersona extends HttpServlet {
 	
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		//Obtener
-		String id = request.getParameter("id");
+		String idParam = request.getParameter("id");
+		String action = request.getParameter("action");
 		String cedula = request.getParameter("cedula");
 		String nombre = request.getParameter("nombre");
 		String apellido = request.getParameter("apellido");
 		
 		//Crear objeto persona
-		Persona personaActualizar = new Persona(cedula, nombre, apellido);
-		
-		//Hablo con el modelo para actualizar la persona o agregarla
-		if (request.getParameter("action").equals("editar")) {
+		// Hablo con el modelo para actualizar la persona o agregarla
+		if ("editar".equals(action)) {
+			Integer id = (idParam != null && !idParam.isBlank()) ? Integer.valueOf(idParam) : null;
+			Persona personaActualizar = new Persona(id, cedula, nombre, apellido);
 			Persona.update(personaActualizar);
-		} else if (request.getParameter("action").equals("agregar")) {
+		} else if ("agregar".equals(action)) {
+			Persona personaActualizar = new Persona(cedula, nombre, apellido);
 			Persona.create(personaActualizar);
 		}
 		//Devolver los datos a la vista
