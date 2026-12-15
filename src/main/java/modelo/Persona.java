@@ -1,6 +1,10 @@
 package modelo;
 
 import java.io.Serializable;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +14,6 @@ public class Persona implements Serializable {
 	private String cedula;
 	private String nombre;
 	private String apellido;
-	private static List<Persona> personas = null;
 	
 	public Persona() {
 	}
@@ -67,12 +70,17 @@ public class Persona implements Serializable {
 	//Operaciones CRUD sobre persona
 	
 	public static List<Persona> listar() {
-		if (personas == null) {
-			personas = new ArrayList<Persona>();
-			personas.add(new Persona(1, "1755580432", "Juan", "Pérez"));
-			personas.add(new Persona(2, "1854580473", "María", "González"));
-			personas.add(new Persona(3, "0352540482", "Carlos", "Ramírez"));
-			
+		List<Persona> personas = new ArrayList<>();
+		String sql = "SELECT id, cedula, nombre, apellido FROM personas";
+		try (Connection con = Conexion.getInstancia().getConnection();
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+			while (rs.next()) {
+				personas.add(new Persona(rs.getInt("id"), rs.getString("cedula"),
+						rs.getString("nombre"), rs.getString("apellido")));
+			}
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al listar personas", e);
 		}
 		return personas;
 	}
