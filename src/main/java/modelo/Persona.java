@@ -133,13 +133,25 @@ public class Persona implements Serializable {
 	}
 	
 	
+	// Actualizar persona en base de datos
 	public static void update(Persona persona) {
-		for (int i = 0; i < listar().size(); i++) {
-			Persona actual = listar().get(i);
-			if (actual.getId().equals(persona.getId())) {
-				listar().set(i, persona);
-				break;
-			}
+		if (persona == null) {
+			throw new IllegalArgumentException("La persona no puede ser null");
+		}
+		if (persona.getId() == null) {
+			throw new IllegalArgumentException("El id de la persona es obligatorio para actualizar");
+		}
+		String sql = "UPDATE personas SET cedula = ?, nombre = ?, apellido = ? WHERE id = ?";
+		try (Connection con = Conexion.getInstancia().getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setString(1, persona.getCedula());
+			ps.setString(2, persona.getNombre());
+			ps.setString(3, persona.getApellido());
+			ps.setInt(4, persona.getId());
+
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al actualizar persona", e);
 		}
 	}
 	
