@@ -157,12 +157,17 @@ public class Persona implements Serializable {
 	
 
 	public static void delete(Integer id) {
-		for (int i = 0; i < listar().size(); i++) {
-			Persona actual = listar().get(i);
-			if (actual.getId().equals(id)) {
-				listar().remove(i);
-				break;
-			}
+		if (id == null) {
+			throw new IllegalArgumentException("El id de la persona es obligatorio para eliminar");
+		}
+		String sql = "DELETE FROM personas WHERE id = ?";
+		try (Connection con = Conexion.getInstancia().getConnection();
+				PreparedStatement ps = con.prepareStatement(sql)) {
+			ps.setInt(1, id);
+
+			ps.executeUpdate();
+		} catch (SQLException e) {
+			throw new RuntimeException("Error al eliminar persona", e);
 		}
 	}
 	
