@@ -118,7 +118,6 @@ public class Persona implements Serializable {
 	
 	//Creacion de Persona persona 
 	public static void create(Persona persona) {
-		listar().add(persona);
 		String sql = "INSERT INTO personas (cedula, nombre, apellido) VALUES (?, ?, ?)";
 		try (Connection con = Conexion.getInstancia().getConnection();
 				PreparedStatement ps = con.prepareStatement(sql)){
